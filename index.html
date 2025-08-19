@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skateboard World</title>
+    <style>
+        :root {
+            --primary-color: #ff5722;
+            --secondary-color: #2196f3;
+            --dark-color: #333;
+            --light-color: #f4f4f4;
+            --text-color: #212121;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-color);
+        }
+        
+        header {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://i.ytimg.com/vi/ReMC3kVJsfQ/maxresdefault.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 3rem 1rem;
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        nav {
+            background-color: var(--dark-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 1rem 1.5rem;
+            display: block;
+            transition: all 0.3s ease;
+        }
+        
+        nav ul li a:hover {
+            background-color: var(--primary-color);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+        
+        section {
+            padding: 3rem 0;
+        }
+        
+        section h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+        }
+        
+        .history-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 2rem;
+        }
+        
+        .history-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .history-image {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .history-image img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .history-image img:hover {
+            transform: scale(1.03);
+        }
+        
+        .types-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .type-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .type-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 20px rgba(0,0,0,0.2);
+        }
+        
+        .type-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .type-card-content {
+            padding: 1.5rem;
+        }
+        
+        .type-card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+        
+        .safety-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        
+        .safety-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .safety-list {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .safety-list h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+        
+        .safety-list ul {
+            list-style-position: inside;
+            margin-left: 1rem;
+        }
+        
+        .safety-list li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            height: 250px;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .cta {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 4rem 1rem;
+        }
+        
+        .cta h2 {
+            color: white;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            margin-top: 1rem;
+        }
+        
+        .btn:hover {
+            background-color: #0b7dda;
+            transform: translateY(-3px);
+        }
+        
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.5rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav ul li {
+                text-align: center;
+            }
+            
+            .history-content, .safety-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Skateboard World</h1>
+        <p>Discover the thrilling world of skateboarding - from its rich history to modern styles and safety tips</p>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="#history">History</a></li>
+            <li><a href="#types">Types</a></li>
+            <li><a href="#safety">Safety</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+        </ul>
+    </nav>
+    
+    <section id="history">
+        <div class="container">
+            <h2>History & Evolution</h2>
+            <div class="history-content">
+                <div class="history-text">
+                    <p>Skateboarding originated in the United States during the late 1940s and early 1950s, conceived by surfers seeking an activity during periods of flat waves. This practice, known as "sidewalk surfing," involved riding wooden boards with roller skate wheels attached.</p>
+                    <p>The sport gained significant attention in 1965 when <em>LIFE</em> magazine introduced it as a thrilling yet dangerous new fad, highlighting its rapid evolution into a global phenomenon.</p>
+                    <p>The 1970s marked a pivotal era with the invention of the "ollie" by Alan "Ollie" Gelfand, a maneuver that allowed skaters to perform tricks in mid-air without additional equipment. This innovation laid the foundation for many modern skateboarding tricks.</p>
+                    <p>The sport's popularity continued to rise, leading to its inclusion in the 2020 Summer Olympics in Tokyo, where both male and female athletes competed in street and park events.</p>
+                </div>
+                <div class="history-image">
+                    <img src="https://i.ytimg.com/vi/ReMC3kVJsfQ/maxresdefault.jpg" alt="Evolution of skateboard shapes through history" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="types" style="background-color: #f9f9f9;">
+        <div class="container">
+            <h2>Types of Skateboards</h2>
+            <div class="types-grid">
+                <div class="type-card">
+                    <img src="https://m.media-amazon.com/images/I/51ZlSmrJykL._UF1000,1000_QL80_.jpg" alt="Shortboard skateboard" loading="lazy">
+                    <div class="type-card-content">
+                        <h3>Shortboards</h3>
+                        <p>Designed for tricks and street skating, featuring a concave deck for better control. These are the most common type of skateboard used for technical tricks, street skating, and skate parks.</p>
+                    </div>
+                </div>
+                
+                <div class="type-card">
+                    <img src="https://www.grlswirl.com/cdn/shop/files/IMG_2387_2048x.jpg?v=1746124508" alt="Longboard skateboard" loading="lazy">
+                    <div class="type-card-content">
+                        <h3>Longboards</h3>
+                        <p>Typically used for cruising and downhill racing, offering stability and smoother rides. Longboards are perfect for transportation, carving, and high-speed downhill racing.</p>
+                    </div>
+                </div>
+                
+                <div class="type-card">
+                    <img src="https://www.raithskateboards.com/cdn/shop/files/DSC08493_Web_2af13be9-4d9a-4d19-8b15-f33be3a1d70a.jpg?v=1747836754&width=1946" alt="Surfskate skateboard" loading="lazy">
+                    <div class="type-card-content">
+                        <h3>Surfskates</h3>
+                        <p>Engineered to mimic the experience of surfing on land, utilizing specialized trucks to replicate surfboard movements. Perfect for surf training when waves aren't available.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="safety">
+        <div class="container">
+            <h2>Safety Considerations</h2>
+            <div class="safety-content">
+                <div class="safety-text">
+                    <p>Safety is paramount in skateboarding. Whether you're a beginner or an experienced skater, proper protective gear and awareness of your surroundings can prevent serious injuries.</p>
+                    <p>Learning to fall correctly—by crouching to reduce impact and rolling to distribute force—can also minimize injury risks. Always skate within your ability level and gradually progress to more difficult tricks as your skills improve.</p>
+                    <p>Remember that most skateboarding injuries happen during the first week of learning. Take it slow, practice regularly, and don't attempt advanced tricks until you've mastered the basics.</p>
+                </div>
+                <div class="safety-list">
+                    <h3>Essential Safety Gear</h3>
+                    <ul>
+                        <li>Well-fitting helmet (always!)</li>
+                        <li>Wrist guards to prevent fractures</li>
+                        <li>Knee pads for falls and slides</li>
+                        <li>Elbow pads for protection</li>
+                        <li>Closed-toe, non-slip shoes</li>
+                    </ul>
+                    <h3>Safety Tips</h3>
+                    <ul>
+                        <li>Choose smooth, debris-free surfaces</li>
+                        <li>Avoid riding in wet conditions</li>
+                        <li>Stay away from crowded areas</li>
+                        <li>Learn proper falling techniques</li>
+                        <li>Inspect your board regularly for damage</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="gallery" style="background-color: #f9f9f9;">
+        <div class="container">
+            <h2>Skateboard Gallery</h2>
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img src="https://m.media-amazon.com/images/I/71PfGyStYmL._UF1000,1000_QL80_.jpg" alt="ChromeWheels 31 inch Skateboard" loading="lazy">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://nhsskatedirect.com/cdn/shop/files/11116148_118581_81912_860in_x_3195in_Screaming_Hand_Santa_Cruz_Skateboard_Deck_size_860inx3195in_1000x.jpg?v=1749657633" alt="Santa Cruz Deck Screaming Hand" loading="lazy">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://cdn11.bigcommerce.com/s-6hzem4akng/images/stencil/1280x1280/products/434/8749/Black_White-Wheels__35289.1752173223.jpg?c=2" alt="Woodie Blank Skateboard Complete" loading="lazy">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://i.etsystatic.com/30654350/r/il/fe898f/6661111028/il_fullxfull.6661111028_ifr5.jpg" alt="SKRBL Custom Skateboard Art" loading="lazy">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://www.pokemoncenter.com/images/DAMRoot/High/10000/P10193_720E12815_01.jpg" alt="Pokémon Center × Bear Walker: Garchomp Skateboard" loading="lazy">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://www.cftapes.com/cdn/shop/products/image_0d8089dd-e21e-4031-80ca-ecd6b1074bb4_3024x.heic?v=1657782472" alt="LOWRIDER SKATEBOARD KIT" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Start Skateboarding?</h2>
+            <p>Join the global skateboarding community and experience the thrill of this amazing sport!</p>
+            <a href="#" class="btn">Find Local Skate Shops</a>
+        </div>
+    </section>
+    
+    <footer>
+        <p>© 2023 Skateboard World | All Rights Reserved</p>
+        <p>Skateboarding has transformed from a niche pastime into a multifaceted global phenomenon, encompassing diverse styles, equipment, and cultural expressions.</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 60,
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Add active class to nav items on scroll
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('nav ul li a');
+            
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (pageYOffset >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').substring(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
